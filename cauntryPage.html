@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" href="./cauntryPage.css">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Title</title>
+</head>
+<body class = "main">
+    <span th:text="'Name: ' + ${cauntry.getName()}"></span>
+    <br>
+    <span th:text="'Capitel: ' + ${cauntry.getCapital()}"><br></span>
+    <br>
+    <span th:text="'Population: ' + ${cauntry.getPopulation()}"></span>
+    <br>
+    <span>Flag:</span>
+    <br>
+
+    <li th:each="color : ${cauntry.getFlag().getStrings()}"
+        th:style="'width: 60px;  height:' +  ${color.getHeight()} + 'px; margin: 0px; padding: 0px;
+                   background-color:' + ${color.getColor()}">
+    </li>
+    <br>
+    <span>Cities:</span>
+    <br>
+
+    <ol>
+   <li th:each="city : ${cauntry.getCities()}">
+        <span th:text = "'Name: ' + ${city.getName()}"></span>
+        <br>
+        <span th:text = "'Population: ' + ${city.getPopulation()}"></span>
+       <br>
+    </li>
+    </ol>
+</body>
+</html>
